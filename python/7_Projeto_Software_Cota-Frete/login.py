@@ -2,7 +2,7 @@ import mod_msg
 import mod_inputs
 import menu_principal
 
-USUARIO =  "jansen"
+USUARIO =  "LUCAS"
 SENHA = "12345"
 
 def valida_usuario(user):
