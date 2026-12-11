@@ -4,36 +4,41 @@ from PIL import Image
 def main():
 
     def calcula():
-        valor1 = num1.get()
-        valor2 = num2.get()
+        try:
+            valor1 = float(num1.get().replace(",", "."))
+            valor2 = float(num2.get().replace(",", "."))
+        except ValueError:
+            print("Valores invalidos!")
+            return
+
         oper = segemented_button_var.get()
-        expressao = f"{valor1} {oper} {valor2}"
 
-        if oper in ("X", "/", "+", "-", "RAIZ"):
-
-            if oper in ("+", "-", "/"):
-                resultado = eval(expressao)
-            elif oper == "X":
-                oper = "*"
-                expressao = f"{valor1} {oper} {valor2}"
-                resultado = eval(expressao)
-            elif oper == "RAIZ":
-                resultado = float(valor1) ** (1 / float(valor2))
-
-            status.configure(text=round(resultado, 6), text_color="#A78BFA", font=("Roboto", 55, "bold"))
-        else:
-            status.configure(text="Valores invalidos!", text_color="#FF5555", font=("Roboto", 20, "bold"))
+        if oper == "+":
+            resultado = valor1 + valor2
+        elif oper == "-":
+            resultado = valor1 - valor2
+        elif oper == "X":
+            resultado = valor1 * valor2
+        elif oper == "/":
+            if valor2 == 0:
+                print("Divisao por zero!")
+                return
+            resultado = valor1 / valor2
+        elif oper == "RAIZ":
+            if valor2 == 0 or valor1 < 0:
+                print("Valores invalidos!")
+                return
+            resultado = valor1 ** (1 / valor2)
 
         status_tit.configure(text="Resultado", text_color="#C4B5FD", font=("Roboto", 15, "bold"))
+        status.configure(text=round(resultado, 6), text_color="#A78BFA", font=("Roboto", 40, "bold"))
 
-    ctk.set_appearance_mode("dark")
-    ctk.set_default_color_theme("blue")
-
-    janela = ctk.CTk()
+    janela = ctk.CTkToplevel()
     janela.geometry("400x650")
     janela.resizable(False, False)
     janela.title("Calculadora")
     janela.configure(fg_color="#191824")
+    janela.after(100, janela.lift)
 
     titulo = ctk.CTkLabel(janela, text="Calculadora", font=("Roboto", 40, "bold"), text_color="#C4B5FD")
     titulo.pack(pady=10)
@@ -55,10 +60,11 @@ def main():
     botao = ctk.CTkButton(janela, text="CALCULAR", font=("Roboto", 15, "bold"), width=300, height=50, corner_radius=10, fg_color="#7C3AED", hover_color="#6D28D9", command=calcula)
     botao.pack(pady=20)
 
+    botao_sair = ctk.CTkButton(janela, text="SAIR", fg_color="#CD0000", hover_color="#FF0000", command=janela.destroy)
+    botao_sair.pack(pady=10)
+
+
     status_tit = ctk.CTkLabel(janela, text="", font=("Roboto", 15, "bold"))
     status = ctk.CTkLabel(janela, text="", font=("Roboto", 40, "bold"))
-
     status_tit.pack(pady=5)
     status.pack()
-
-    janela.mainloop()
