@@ -1,4 +1,3 @@
-
 import customtkinter as ctk
 from PIL import Image
 
@@ -7,7 +6,8 @@ def main():
     ctk.set_appearance_mode("dark")
     ctk.set_default_color_theme("blue")
 
-    janela = ctk.CTk()
+
+    janela = ctk.CTkToplevel()
     janela.geometry("820x800")
     janela.resizable(False, False)
     janela.title("Cotacao de Frete")
@@ -98,6 +98,9 @@ def main():
 
     txt_result = ctk.CTkLabel(frame_info, text="Aguardando cotacao...", font=("Arial", 14, "bold"), justify="center")
     txt_result.pack(pady=10)
+
+    botao_sair = ctk.CTkButton(janela, text="SAIR", fg_color="#CD0000", hover_color="#FF0000", command=janela.destroy)
+    botao_sair.pack(pady=10)
 
     janela.mainloop()
     
